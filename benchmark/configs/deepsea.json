@@ -1,0 +1,55 @@
+{
+  "model_name": "DeepSEA",
+  "track": "track1_sequence_only",
+  "seed": 42,
+  "device": null,
+  "allow_cpu": false,
+  "keep_last_state": false,
+  "data": {
+    "dataset_dir": "deepsea_style_dataset/deepsea_style_dataset",
+    "train_mode": "auto",
+    "gpu_margin_gb": 3.5,
+    "ram_margin_gb": 6.0,
+    "stream_chunks_in_buffer": 16,
+    "eval_cache_in_ram": true,
+    "train_subset_rows": null
+  },
+  "model": {
+    "n_targets": 495,
+    "seq_len": 1000,
+    "conv_channels": [320, 480, 960],
+    "kernel_size": 8,
+    "pool_size": 4,
+    "dropouts": [0.2, 0.2, 0.5],
+    "fc_units": 925
+  },
+  "optim": {
+    "name": "sgd",
+    "lr": 1.0,
+    "lr_decay": 8e-07,
+    "momentum": 0.9,
+    "dampening": 0.9,
+    "nesterov": false,
+    "weight_decay": 5e-07,
+    "l1_hidden": 1e-08,
+    "max_norm": 0.9,
+    "grad_clip": null,
+    "_note": "Original DeepSEA Torch7 recipe: SGD (Torch7 optim.sgd, whose dampening defaults to the momentum value), lr 1 with 1/(1+t*8e-7) decay, L2 5e-7, L1 1e-8 on top hidden layer activations, max kernel norm 0.9, batch size 16. Loss is the protocol's masked BCE instead of plain BCE."
+  },
+  "train": {
+    "batch_size": 16,
+    "max_epochs": 60,
+    "patience": 5,
+    "min_delta": 0.0,
+    "amp": false,
+    "amp_dtype": "fp16",
+    "eval_batch_size": 512,
+    "log_every": 5000,
+    "cudnn_benchmark": true,
+    "deterministic": false,
+    "max_train_batches": null
+  },
+  "export": {
+    "pred_format": "parquet"
+  }
+}

@@ -1,0 +1,54 @@
+{
+  "model_name": "DeepSEA",
+  "track": "track1_sequence_only",
+  "seed": 42,
+  "device": null,
+  "allow_cpu": false,
+  "keep_last_state": false,
+  "data": {
+    "dataset_dir": "deepsea_style_dataset/deepsea_style_dataset",
+    "train_mode": "auto",
+    "gpu_margin_gb": 3.5,
+    "ram_margin_gb": 6.0,
+    "stream_chunks_in_buffer": 16,
+    "eval_cache_in_ram": true,
+    "train_subset_rows": null
+  },
+  "model": {
+    "n_targets": 495,
+    "seq_len": 1000,
+    "conv_channels": [320, 480, 960],
+    "kernel_size": 8,
+    "pool_size": 4,
+    "dropouts": [0.2, 0.2, 0.5],
+    "fc_units": 925
+  },
+  "optim": {
+    "name": "adam",
+    "lr": 0.001,
+    "lr_decay": 0.0,
+    "betas": [0.9, 0.999],
+    "weight_decay": 1e-06,
+    "l1_hidden": 1e-08,
+    "l1_reduction": "batchmean",
+    "max_norm": 0.9,
+    "grad_clip": null,
+    "_note": "Optional PyTorch Adam + FP16 AMP recipe (batch_size=256, lr=1e-3, weight_decay=1e-6, max_norm=0.9). Use configs/deepsea.json for the exact original Torch7 SGD recipe."
+  },
+  "train": {
+    "batch_size": 256,
+    "max_epochs": 60,
+    "patience": 5,
+    "min_delta": 0.0,
+    "amp": true,
+    "amp_dtype": "fp16",
+    "eval_batch_size": 512,
+    "log_every": 500,
+    "cudnn_benchmark": true,
+    "deterministic": false,
+    "max_train_batches": null
+  },
+  "export": {
+    "pred_format": "parquet"
+  }
+}

@@ -1,0 +1,29 @@
+# Large datasets (local ~18.2 GB)
+deepsea_style_dataset/
+sequences.fasta/
+sequences_bins.tsv
+tf_proteins.fasta
+*.h5
+*.hdf5
+*.fasta
+*.fa
+
+# Benchmark run outputs, checkpoints & exported predictions
+runs/
+*.pt
+*.pth
+*.ckpt
+*.parquet
+*.log
+*.tmp
+
+# Python / OS / IDE artifacts
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.env
+__MACOSX/
+._*
+.DS_Store
+Thumbs.db
