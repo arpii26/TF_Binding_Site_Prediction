@@ -17,8 +17,9 @@ from core.data import load_columns, load_manifest  # noqa: E402
 from core.trainer import EvalSet, predict, torch_load, write_eval_outputs  # noqa: E402
 from core.utils import get_logger  # noqa: E402
 from models.deepsea import build_deepsea  # noqa: E402
+from models.danq import build_danq  # noqa: E402
 
-MODEL_BUILDERS = {"DeepSEA": build_deepsea}
+MODEL_BUILDERS = {"DeepSEA": build_deepsea, "DanQ": build_danq}
 
 
 def main() -> None:

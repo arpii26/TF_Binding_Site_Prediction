@@ -18,8 +18,9 @@ sys.path.insert(0, HERE)
 
 from core.trainer import train_and_evaluate  # noqa: E402
 from models.deepsea import build_deepsea  # noqa: E402
+from models.danq import build_danq  # noqa: E402
 
-MODEL_BUILDERS = {"DeepSEA": build_deepsea}
+MODEL_BUILDERS = {"DeepSEA": build_deepsea, "DanQ": build_danq}
 
 
 def main() -> None:
