@@ -4,7 +4,7 @@
   "seed": 42,
   "device": null,
   "allow_cpu": false,
-  "keep_last_state": false,
+  "keep_last_state": true,
   "data": {
     "dataset_dir": "deepsea_style_dataset/deepsea_style_dataset",
     "train_mode": "auto",
@@ -26,7 +26,7 @@
   "optim": {
     "name": "adam",
     "lr": 0.001,
-    "lr_decay": 0.0,
+    "lr_decay": 5e-05,
     "betas": [0.9, 0.999],
     "weight_decay": 1e-06,
     "l1_hidden": 1e-08,
@@ -39,7 +39,7 @@
     "batch_size": 256,
     "max_epochs": 60,
     "patience": 5,
-    "min_delta": 0.0,
+    "min_delta": 0.001,
     "amp": true,
     "amp_dtype": "fp16",
     "eval_batch_size": 512,
