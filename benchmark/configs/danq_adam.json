@@ -36,11 +36,11 @@
       0.999
     ],
     "weight_decay": 1e-06,
-    "l1_hidden": 1e-08,
+    "l1_hidden": 0,
     "l1_reduction": "batchmean",
-    "max_norm": 0.9,
+    "max_norm": null,
     "grad_clip": null,
-    "_note": "PyTorch reimplementation of DanQ (Quang & Xie 2016, uci-cbcl/DanQ), output layer 495 instead of 919. Shared benchmark recipe: Adam, lr 1e-3 with 1/(1+5e-5*t) decay, batch 256, FP16 AMP, early stopping on masked val macro AUPRC, patience 5, min_delta 1e-3. optim/train/data blocks copied verbatim from deepsea_adam.json."
+    "_note": "PyTorch reimplementation of DanQ (Quang & Xie 2016, uci-cbcl/DanQ), output layer 495 instead of 919. Shared optimisation budget with DeepSEA: Adam, lr 1e-3 with 1/(1+5e-5*t) decay, batch 256, FP16 AMP, early stopping on masked val macro AUPRC, patience 5, min_delta 1e-3; data/train/export blocks copied verbatim from deepsea_adam.json. Regularisation is per-architecture: DanQ's published setup used no max-norm and no activity L1, so both are disabled here (DeepSEA keeps its own max_norm 0.9 / l1_hidden 1e-08). Dropout 0.2/0.5 is DanQ's own."
   },
   "train": {
     "batch_size": 256,

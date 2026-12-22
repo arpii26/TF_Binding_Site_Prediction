@@ -34,6 +34,8 @@ def main() -> None:
     ap.add_argument("--patience", type=int, default=None)
     ap.add_argument("--pred_format", choices=["parquet", "tsv"], default=None)
     ap.add_argument("--resume", action="store_true", help="continue from last_state.pt in run_dir")
+    ap.add_argument("--skip_test", action="store_true",
+                    help="do not open, score or export the test split (val-only run)")
     ap.add_argument("--smoke", action="store_true",
                     help="pipeline check: 200k train rows, 2 epochs x 2000 steps, full val/test export")
     args = ap.parse_args()
@@ -54,6 +56,8 @@ def main() -> None:
         cfg["train"]["patience"] = args.patience
     if args.pred_format:
         cfg["export"]["pred_format"] = args.pred_format
+    if args.skip_test:
+        cfg["skip_test"] = True
     if args.smoke:
         cfg["data"]["train_subset_rows"] = 200_000
         cfg["train"]["max_epochs"] = 2

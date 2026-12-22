@@ -16,11 +16,16 @@ docstring of this file's companion config (configs/danq_adam.json) and in DEVIAT
 DEVIATIONS (for the methods section):
   1. Output layer is 495 units instead of 919, and returns raw logits: the original
      applied a sigmoid, but core/loss.py uses binary_cross_entropy_with_logits.
-  2. Trained with the shared benchmark recipe (Adam + masked BCE + AUPRC checkpointing)
-     rather than DanQ's original RMSprop + plain BCE + val-loss checkpointing.
-  3. Max-norm is applied to the convolution and the two dense layers only; the LSTM's
-     recurrent weight matrices are left unconstrained. The original DanQ used no max-norm
-     at all, and renorming gate-stacked LSTM weights has no counterpart in either paper.
+  2. Trained on the shared optimisation budget (Adam, lr 1e-3 with 1/(1+5e-5*t) decay,
+     batch 256, masked BCE, early stopping on masked val macro AUPRC) rather than DanQ's
+     original RMSprop + plain BCE + val-loss checkpointing.
+  3. Regularisation is per-architecture, not shared: DanQ's published setup used neither
+     max-norm nor an activity L1 penalty, so both are disabled in danq_adam.json
+     (max_norm: null, l1_hidden: 0) while DeepSEA keeps its own. DanQ's own dropout
+     (0.2 after pooling, 0.5 after the BiLSTM) is retained. apply_max_norm() is still
+     implemented for interface parity with DeepSEA, but the trainer never calls it under
+     this config; were it enabled, it would cover conv1/fc/out only, since renorming
+     gate-stacked LSTM weight matrices has no counterpart in either paper.
   4. Initialisation is PyTorch's default (Kaiming-uniform for conv/linear, uniform
      +/-1/sqrt(hidden) for the LSTM); Keras 0.2.0 defaulted to Glorot-uniform for the
      conv/dense layers and orthogonal recurrent weights.

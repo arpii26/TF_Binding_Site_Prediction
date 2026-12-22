@@ -436,24 +436,33 @@ def train_and_evaluate(cfg: dict, run_dir: str, model_builder, resume: bool = Fa
     val.close()
     del P_val, val
 
-    test = EvalSet(dataset_dir, "test", bool(dcfg.get("eval_cache_in_ram", True)), log=log)
-    P_test, test_loss = predict(model, test, device, eval_bs, amp, amp_dtype)
-    test_summary = write_eval_outputs(run_dir, test, P_test, columns, manifest, fmt, log, dict(extra, loss=test_loss))
-    test.close()
+    skip_test = bool(cfg.get("skip_test", False))
+    if skip_test:
+        test_summary = None
+        log("[final] skip_test set: test split not opened, scored or exported")
+    else:
+        test = EvalSet(dataset_dir, "test", bool(dcfg.get("eval_cache_in_ram", True)), log=log)
+        P_test, test_loss = predict(model, test, device, eval_bs, amp, amp_dtype)
+        test_summary = write_eval_outputs(run_dir, test, P_test, columns, manifest, fmt, log, dict(extra, loss=test_loss))
+        test.close()
 
     run_info.setdefault("derived", {})
-    run_info["results"] = {
+    results = {
         "best_epoch": int(ckpt["epoch"]),
         "epochs_run": len(history),
         "stop_reason": stop_reason,
         "best_val_macro_auprc": val_summary["macro_auprc"],
         "best_val_macro_auroc": val_summary["macro_auroc"],
-        "test_macro_auprc": test_summary["macro_auprc"],
-        "test_macro_auroc": test_summary["macro_auroc"],
-        "test_targets_scored": test_summary["targets_scored"],
-        "total_elapsed_sec": round(elapsed_offset + (time.time() - t_start), 1),
-        "finished_at": datetime.now().isoformat(timespec="seconds"),
     }
+    if skip_test:
+        results["test_skipped"] = True
+    else:
+        results["test_macro_auprc"] = test_summary["macro_auprc"]
+        results["test_macro_auroc"] = test_summary["macro_auroc"]
+        results["test_targets_scored"] = test_summary["targets_scored"]
+    results["total_elapsed_sec"] = round(elapsed_offset + (time.time() - t_start), 1)
+    results["finished_at"] = datetime.now().isoformat(timespec="seconds")
+    run_info["results"] = results
     write_json(cfg_path, run_info)
     if not cfg.get("keep_last_state", False) and os.path.exists(last_path):
         os.remove(last_path)
